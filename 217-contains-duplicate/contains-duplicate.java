@@ -1,10 +1,10 @@
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        Map<Integer, Boolean> map = new HashMap<>();
+        Set<Integer> set = new HashSet<>();
         for(int num : nums){
-            if(map.containsKey(num)) return true;
+            if(set.contains(num)) return true;
             else {
-                map.put(num, true);
+                set.add(num);
             }
         }
         return false;
