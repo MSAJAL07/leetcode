@@ -4,14 +4,18 @@ class Solution {
         for(int num : nums){
             count.put(num, count.getOrDefault(num , 0) + 1);
         }
-        List<int[]> list = new ArrayList<>();
+        PriorityQueue<int[]> queue = new PriorityQueue<>((a,b) -> a[0] - b[0]);
         for(Map.Entry<Integer, Integer> entry : count.entrySet()){
-            list.add( new int[]{entry.getValue(), entry.getKey()});
+            queue.offer( new int[]{entry.getValue(), entry.getKey()});
+            if(queue.size() > k){
+                queue.poll();
+            }
         }
-        list.sort((a,b) -> b[0]- a[0]);
         int[] res = new int[k];
         for(int i =0; i<k; ++i){
-            res[i] = list.get(i)[1];
+            int[] list = queue.peek();
+            queue.poll();
+            res[i] = list[1];
         }
         return res;
 
