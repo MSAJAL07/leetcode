@@ -11,7 +11,7 @@ class Solution {
             if (nums[mid] > nums[right]) {
 
                 if (nums[left] <= target && nums[mid] > target) {
-                    right = mid;
+                    right = mid-1;
                 } else {
                     left = mid + 1;
                 }
@@ -19,7 +19,7 @@ class Solution {
                 if (nums[mid] < target && nums[right] >= target) {
                     left = mid + 1;;
                 } else {
-                    right = mid;
+                    right = mid-1;
                 }
             }
         }
