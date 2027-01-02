@@ -18,10 +18,11 @@ class Solution {
 
         while( l < r){
             int m = (l + r) / 2;
-            if(nums[m] < nums[r]) r = m;
-            else l = m + 1; 
+            if(nums[m] > nums[r]) l = m + 1;
+            else r = m; 
+
         }
-        return nums[l];
+        return nums[r];
 
         
     }
