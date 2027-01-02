@@ -6,17 +6,13 @@ class Solution {
         int r = 0;
         int res = 0;
         while(r < list.length){
-            if(!seen.contains(list[r])){
-                seen.add(list[r]);
-                res = Math.max(res, seen.size());
-            }else{
-                while(list[r] != list[l]){
-                    seen.remove(list[l]);
-                    l++;
-                }
+            while(seen.contains(list[r])){
+                seen.remove(list[l]);
                 l++;
             }
-             r++;
+            seen.add(list[r]);
+            res = Math.max(res, seen.size());
+            r++;
         }
         return res;
     }
