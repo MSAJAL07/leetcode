@@ -1,23 +1,28 @@
 class Solution {
     public int findMin(int[] nums) {
-        int left =0;
-        int right = nums.length-1;
-        if(nums.length == 1) return nums[0];
-        if(nums.length == 2){
-            if(nums[0] > nums[1]) return nums[1];
-            else return nums[0];
-        } 
-        while(left <= right){
-            int mid = ((right + left) / 2);
-            System.out.println(mid);
-            boolean bl = mid == 0 || nums[mid-1] > nums[mid];
-            boolean br = mid+1 == nums.length || nums[mid+1] > nums[mid];
-            if(bl && br) return nums[mid];
-            if(nums[mid] > nums[right]) left = mid+1;
-            else right = mid;
-        }
+        int l = 0;
+        int r = nums.length-1;
+        int res  = nums[0];
+        //  while(l <= r){
+        //     if(nums[l] < nums[r]) {
+        //         res = Math.min(res, nums[l]);
+        //         break;
+        //     }
 
-        return -1;
+        //     int m = (l + r) / 2;
+        //     res = Math.min(res, nums[m]);
+        //     if(nums[l] <= nums[m]) l = m + 1;
+        //     else r = m-1;
+        //  }
+        //  return res;
+
+        while( l < r){
+            int m = (l + r) / 2;
+            if(nums[m] < nums[r]) r = m;
+            else l = m + 1; 
+        }
+        return nums[l];
+
         
     }
 }
